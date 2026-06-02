@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BuyLeads RCA — History</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #00a651; --green-d: #007a3d; --green-bg: #f0fdf6; --green-ring: rgba(0,166,81,.18);
+      --navy: #0f1e35; --navy-mid: #1c3557; --navy-bg: #f0f4f8;
+      --red: #dc2626; --red-bg: #fef2f2;
+      --bg: #f5f7fa; --card: #fff;
+      --border: #e2e8f0; --border-s: #cbd5e1;
+      --text: #0f172a; --text-2: #475569; --text-m: #94a3b8;
+      --shadow: 0 1px 3px rgba(0,0,0,.07), 0 6px 24px rgba(0,0,0,.05);
+      --radius: 14px; --radius-s: 9px; --radius-xs: 6px;
+      --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body { font-family: var(--font); background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5; min-height: 100vh; }
+
+    /* ── Nav ── */
+    .nav {
+      background: #fff; border-bottom: 1px solid var(--border);
+      height: 54px; padding: 0 1.75rem;
+      display: flex; align-items: center; gap: 1rem;
+      position: sticky; top: 0; z-index: 40;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand-text { font-size: 14px; font-weight: 600; color: var(--text); }
+    .nav-gap { flex: 1; }
+    .nav-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 13px; font-size: 13px; font-weight: 500;
+      font-family: var(--font); border: 1px solid var(--border);
+      border-radius: var(--radius-xs); background: #fff; color: var(--text-2);
+      cursor: pointer; text-decoration: none; transition: all .15s;
+    }
+    .nav-btn:hover { border-color: var(--navy-mid); color: var(--navy-mid); background: var(--bg); }
+    .nav-btn.active { border-color: var(--navy-mid); color: var(--navy-mid); background: var(--navy-bg); font-weight: 600; }
+
+    /* ── Page ── */
+    .page { max-width: 1000px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+    .page-head {
+      display: flex; align-items: baseline; gap: 1rem;
+      margin-bottom: 1.5rem; flex-wrap: wrap;
+    }
+    .page-head h1 { font-size: 22px; font-weight: 800; letter-spacing: -.4px; }
+    .run-count {
+      font-size: 13px; color: var(--text-m); font-weight: 500;
+      background: var(--navy-bg); border: 1px solid var(--border-s);
+      padding: 2px 10px; border-radius: 20px;
+    }
+    .page-head-right { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+
+    /* ── Search ── */
+    .search-bar {
+      margin-bottom: 1.25rem;
+      display: flex; gap: 8px;
+    }
+    .search-input {
+      flex: 1; max-width: 320px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--border); border-radius: var(--radius-s);
+      font-size: 13.5px; font-family: var(--font); color: var(--text);
+      background: #fff; outline: none; transition: border-color .15s, box-shadow .15s;
+    }
+    .search-input:focus { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-ring); }
+    .search-input::placeholder { color: var(--text-m); }
+
+    /* ── Table ── */
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+    }
+
+    .runs-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .runs-table thead th {
+      background: var(--bg); color: var(--text-m);
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .5px; padding: 10px 16px; text-align: left;
+      border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    .runs-table tbody td { padding: 12px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    .runs-table tbody tr:last-child td { border-bottom: none; }
+    .runs-table tbody tr:hover td { background: #fafbfc; }
+
+    .date-cell { font-weight: 700; color: var(--text); font-size: 13.5px; white-space: nowrap; }
+    .dow-pill {
+      display: inline-block; padding: 2px 8px;
+      background: var(--navy-bg); border: 1px solid var(--border-s);
+      border-radius: 20px; font-size: 11.5px; font-weight: 600;
+      color: var(--navy-mid); white-space: nowrap;
+    }
+    .window-cell { color: var(--text-2); white-space: nowrap; }
+    .saved-cell { color: var(--text-m); font-size: 12px; white-space: nowrap; }
+    .summary-cell {
+      max-width: 340px; color: var(--text-2); font-size: 12.5px;
+      line-height: 1.5; overflow: hidden;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    }
+    .action-cell { white-space: nowrap; text-align: right; }
+
+    .btn-view {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 12px; font-size: 12.5px; font-weight: 600;
+      font-family: var(--font); border-radius: var(--radius-xs);
+      background: var(--green); color: #fff; border: none;
+      cursor: pointer; text-decoration: none; transition: background .15s;
+    }
+    .btn-view:hover { background: var(--green-d); }
+
+    /* ── Empty / loading ── */
+    .empty {
+      text-align: center; padding: 4rem 2rem; color: var(--text-m);
+    }
+    .empty svg { margin-bottom: 1rem; opacity: .4; }
+    .empty p { font-size: 14px; }
+
+    .loading {
+      text-align: center; padding: 3rem; color: var(--text-m); font-size: 13px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .spin { width: 16px; height: 16px; border: 2px solid var(--border); border-top-color: var(--navy-mid); border-radius: 50%; animation: spin .6s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    footer { text-align: center; padding: 1.25rem; font-size: 12px; color: var(--text-m); border-top: 1px solid var(--border); background: #fff; }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="/" class="brand"><span class="brand-text">BuyLeads RCA</span></a>
+  <div class="nav-gap"></div>
+  <a href="/chat" class="nav-btn">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    Chat
+  </a>
+  <a href="/history" class="nav-btn active">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    History
+  </a>
+  <a href="/prompts" class="nav-btn">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+    Prompts
+  </a>
+</nav>
+
+<div class="page">
+  <div class="page-head">
+    <h1>Analysis History</h1>
+    <span class="run-count" id="run-count">—</span>
+  </div>
+
+  <div class="search-bar">
+    <input type="text" class="search-input" id="search" placeholder="Search by date, day, or summary…" oninput="filterRuns()" />
+  </div>
+
+  <div class="card">
+    <div id="table-wrap">
+      <div class="loading"><div class="spin"></div> Loading runs…</div>
+    </div>
+  </div>
+</div>
+
+<footer>IndiaMart BuyLeads Analytics &nbsp;·&nbsp; Internal Tool</footer>
+
+<script>
+  let allRuns = [];
+
+  async function loadRuns() {
+    try {
+      const res = await fetch('/api/runs?limit=500');
+      allRuns = await res.json();
+      render(allRuns);
+      document.getElementById('run-count').textContent = allRuns.length + ' run' + (allRuns.length !== 1 ? 's' : '');
+    } catch (e) {
+      document.getElementById('table-wrap').innerHTML =
+        '<div class="empty"><p>Failed to load runs. Is the server running?</p></div>';
+    }
+  }
+
+  function filterRuns() {
+    const q = document.getElementById('search').value.trim().toLowerCase();
+    if (!q) { render(allRuns); return; }
+    render(allRuns.filter(r =>
+      (r.target_date || '').includes(q) ||
+      (r.day_of_week || '').toLowerCase().includes(q) ||
+      (r.executive_summary || '').toLowerCase().includes(q) ||
+      (r.saved_at || '').includes(q)
+    ));
+  }
+
+  function fmtDate(iso) {
+    if (!iso) return '—';
+    try {
+      return new Date(iso).toLocaleString('en-IN', {
+        day: 'numeric', month: 'short', year: 'numeric',
+        hour: '2-digit', minute: '2-digit',
+      });
+    } catch { return iso; }
+  }
+
+  function escH(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function render(runs) {
+    const wrap = document.getElementById('table-wrap');
+    if (!runs.length) {
+      wrap.innerHTML = `
+        <div class="empty">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <p>No runs found.</p>
+        </div>`;
+      return;
+    }
+
+    let rows = runs.map(r => `
+      <tr>
+        <td class="date-cell">${escH(r.target_date || '—')}</td>
+        <td><span class="dow-pill">${escH(r.day_of_week || '—')}</span></td>
+        <td class="window-cell">Last ${escH(String(r.n_days || 1))} day${r.n_days !== 1 ? 's' : ''}</td>
+        <td class="saved-cell">${escH(fmtDate(r.saved_at))}</td>
+        <td class="summary-cell">${escH(r.executive_summary || '—')}</td>
+        <td class="action-cell">
+          <a href="/report/${escH(r.run_id)}" class="btn-view" target="_blank">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            View Report
+          </a>
+        </td>
+      </tr>`).join('');
+
+    wrap.innerHTML = `
+      <table class="runs-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Day</th>
+            <th>Window</th>
+            <th>Saved At</th>
+            <th>Executive Summary</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+  }
+
+  loadRuns();
+</script>
+
+</body>
+</html>

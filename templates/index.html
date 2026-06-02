@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BuyLead RCA — IndiaMart</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #00a651; --green-d: #007a3d; --green-bg: #f0fdf6; --green-ring: rgba(0,166,81,.18);
+      --orange: #f7941d; --orange-bg: #fff8f1;
+      --navy: #0f1e35; --navy-mid: #1c3557; --navy-bg: #f0f4f8;
+      --red: #dc2626; --red-bg: #fef2f2;
+      --bg: #f5f7fa; --card: #fff;
+      --border: #e2e8f0; --border-s: #cbd5e1;
+      --text: #0f172a; --text-2: #475569; --text-m: #94a3b8;
+      --shadow: 0 1px 3px rgba(0,0,0,.07), 0 6px 24px rgba(0,0,0,.05);
+      --radius: 14px; --radius-s: 9px; --radius-xs: 6px;
+      --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* ── Topnav ── */
+    .nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      height: 54px;
+      padding: 0 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand-mark { display: inline-flex; align-items: center; font-size: 15px; line-height: 1; }
+    .brand-mark .india { font-weight: 500; color: #1a56db; }
+    .brand-mark .mart  { font-weight: 800; color: #1a56db; letter-spacing: -.3px; }
+    .brand-text { font-size: 14px; font-weight: 600; color: var(--text); }
+    .brand-sep { color: var(--border); }
+    .brand-sub { font-size: 13px; color: var(--text-2); font-weight: 400; }
+    .nav-gap { flex: 1; }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: var(--font);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xs);
+      background: #fff;
+      color: var(--text-2);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .15s;
+    }
+    .nav-btn:hover { border-color: var(--navy-mid); color: var(--navy-mid); background: var(--bg); }
+
+    /* ── Main ── */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 520px;
+      margin-bottom: 2rem;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green-bg);
+      border: 1px solid #b7e8cc;
+      color: var(--green-d);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+    .hero-dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; flex-shrink: 0; }
+    .hero h1 {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -.5px;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .hero p { font-size: 14.5px; color: var(--text-2); line-height: 1.65; }
+
+    /* ── Form card ── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      width: 100%;
+      max-width: 500px;
+      padding: 1.75rem 2rem;
+    }
+
+    .alert {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--red-bg);
+      border: 1px solid #fecaca;
+      border-radius: var(--radius-s);
+      padding: 10px 13px;
+      font-size: 13px;
+      color: #b91c1c;
+      margin-bottom: 1.25rem;
+    }
+
+    /* ── Fields ── */
+    .field { margin-bottom: 1.2rem; }
+    .field-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .field-row label { font-size: 13px; font-weight: 600; color: var(--text); }
+    .field-row .aside { font-size: 12px; color: var(--text-m); }
+
+    input[type="date"] {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-s);
+      font-size: 14px;
+      font-family: var(--font);
+      color: var(--text);
+      background: #fff;
+      transition: border-color .15s, box-shadow .15s;
+      -webkit-appearance: none;
+    }
+    input[type="date"]:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px var(--green-ring);
+    }
+
+    textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-s);
+      font-size: 13.5px;
+      font-family: var(--font);
+      color: var(--text);
+      background: #fff;
+      resize: vertical;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px var(--green-ring);
+    }
+    textarea::placeholder { color: var(--text-m); }
+
+    /* ── Mode toggle ── */
+    .seg {
+      display: flex;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-s);
+      padding: 3px;
+      gap: 3px;
+      margin-bottom: 12px;
+    }
+    .seg-btn {
+      flex: 1;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-m);
+      cursor: pointer;
+      font-family: var(--font);
+      transition: all .15s;
+      text-align: center;
+    }
+    .seg-btn.active {
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: 0 1px 4px rgba(0,0,0,.1);
+    }
+
+    /* ── Slider ── */
+    .slider-track {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 5px;
+    }
+    input[type="range"] {
+      flex: 1;
+      height: 5px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+    .slider-chip {
+      background: var(--navy-mid);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      min-width: 52px;
+      text-align: center;
+      padding: 4px 8px;
+      border-radius: 6px;
+      line-height: 1.2;
+    }
+    .slider-chip small { display: block; font-size: 9.5px; font-weight: 400; opacity: .75; }
+
+    .sub { font-size: 12px; color: var(--text-m); margin-top: 4px; }
+
+    /* ── Custom dates ── */
+    .date-add-row { display: flex; gap: 8px; margin-bottom: 8px; }
+    .date-add-row input[type="date"] { flex: 1; }
+    .btn-add {
+      padding: 9px 14px;
+      background: var(--navy-bg);
+      border: 1.5px solid var(--border-s);
+      border-radius: var(--radius-s);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy-mid);
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: var(--font);
+      transition: all .15s;
+    }
+    .btn-add:hover { background: var(--navy-mid); color: #fff; border-color: var(--navy-mid); }
+    .btn-add:disabled { background: var(--bg); color: var(--text-m); border-color: var(--border); cursor: not-allowed; }
+
+    .date-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; min-height: 0; }
+    .date-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--navy-bg);
+      border: 1px solid var(--border-s);
+      border-radius: 20px;
+      padding: 4px 6px 4px 11px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--navy-mid);
+    }
+    .chip-x {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px; height: 18px;
+      background: var(--border);
+      border: none;
+      border-radius: 50%;
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--text-2);
+      font-family: var(--font);
+      transition: all .12s;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .chip-x:hover { background: var(--red); color: #fff; }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .check-label input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--green); cursor: pointer; }
+
+    .divider { border: none; border-top: 1px solid var(--border); margin: 1.25rem 0; }
+
+    /* ── Submit ── */
+    .btn-run {
+      width: 100%;
+      margin-top: 1.25rem;
+      padding: 11px 16px;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-s);
+      font-size: 14.5px;
+      font-weight: 700;
+      font-family: var(--font);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: background .15s, transform .1s, box-shadow .15s;
+      box-shadow: 0 1px 3px rgba(0,166,81,.3), 0 4px 12px rgba(0,166,81,.15);
+    }
+    .btn-run:hover { background: var(--green-d); box-shadow: 0 2px 6px rgba(0,166,81,.35), 0 6px 16px rgba(0,166,81,.2); }
+    .btn-run:active { transform: scale(.99); }
+    .btn-run:disabled { background: #86c9a8; box-shadow: none; cursor: not-allowed; transform: none; }
+
+    .spin {
+      display: none;
+      width: 16px; height: 16px;
+      border: 2.5px solid rgba(255,255,255,.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .55s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Footer ── */
+    .data-range {
+      margin-top: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-m);
+    }
+    .data-range-dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; opacity: .7; }
+
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 12px;
+      color: var(--text-m);
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="/" class="brand">
+    <span class="brand-text">BuyLeads RCA</span>
+  </a>
+  <div class="nav-gap"></div>
+  <a href="/chat" class="nav-btn">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    Chat
+  </a>
+  <a href="/history" class="nav-btn">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    History
+  </a>
+  <a href="/prompts" class="nav-btn">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+    Manage Prompts
+  </a>
+</nav>
+
+<main class="main">
+
+  <div class="hero">
+    <div class="hero-eyebrow"><span class="hero-dot"></span>Internal Analytics</div>
+    <h1>Root Cause Analysis</h1>
+    <p>Select a date and comparison window to investigate drops in BL&nbsp;Transactions, DAU, and Approvals.</p>
+  </div>
+
+  <div class="card">
+    {% if error %}
+    <div class="alert">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span>{{ error }}</span>
+    </div>
+    {% endif %}
+
+    <form method="POST" action="/analyse" id="rca-form">
+
+      <div class="field">
+        <div class="field-row">
+          <label for="target_date">Target Date</label>
+          {% if date_min %}<span class="aside">{{ date_min }} – {{ date_max }}</span>{% endif %}
+        </div>
+        <input type="date" id="target_date" name="target_date" required
+          {% if date_min %}min="{{ date_min }}" max="{{ date_max }}"{% endif %} />
+      </div>
+
+      <div class="field">
+        <div class="field-row" style="margin-bottom:8px">
+          <label>Comparison Dates</label>
+          <span class="aside">Max 15</span>
+        </div>
+
+        <!-- Mode toggle -->
+        <div class="seg">
+          <button type="button" class="seg-btn active" id="seg-range" onclick="setMode('range')">Last N Days</button>
+          <button type="button" class="seg-btn" id="seg-lastweek" onclick="setMode('lastweek')">Last Week</button>
+          <button type="button" class="seg-btn" id="seg-custom" onclick="setMode('custom')">Custom Dates</button>
+        </div>
+
+        <!-- Range mode -->
+        <div id="mode-range">
+          <div class="slider-track">
+            <input type="range" id="n_range" min="1" max="15" value="7" oninput="syncRange(this.value)" />
+            <div class="slider-chip" id="slider-chip">7<small>days</small></div>
+          </div>
+          <div class="sub">Avg of last <strong id="n_hint">7</strong> consecutive days before target</div>
+        </div>
+
+        <!-- Last week mode -->
+        <div id="mode-lastweek" style="display:none">
+          <div class="sub" style="margin-top:4px">Compares target date against the same day exactly <strong>7 days prior</strong> (week-on-week)</div>
+          <div class="sub" id="lastweek-hint" style="margin-top:6px;color:var(--navy-mid);font-weight:500"></div>
+        </div>
+
+        <!-- Custom dates mode -->
+        <div id="mode-custom" style="display:none">
+          <div class="date-add-row">
+            <input type="date" id="date-pick"
+              {% if date_min %}min="{{ date_min }}" max="{{ date_max }}"{% endif %} />
+            <button type="button" class="btn-add" id="btn-add" onclick="addDate()">+ Add</button>
+          </div>
+          <div class="date-chips" id="date-chips"></div>
+          <div class="sub" id="date-count">0 / 15 dates selected</div>
+        </div>
+
+        <input type="hidden" name="n_days" id="n_days" value="7" />
+        <input type="hidden" name="manual_comp_dates" id="manual_comp_dates" value="" />
+        <input type="hidden" name="last_week" id="last_week" value="" />
+      </div>
+
+      <div class="field" style="margin-bottom:.8rem" id="dow-field">
+        <label class="check-label">
+          <input type="checkbox" name="dow_normalize" value="1" id="dow_normalize" />
+          Compare same day-of-week only
+        </label>
+        <div class="sub">e.g. if target is Monday, only compare previous Mondays (Last N Days mode only)</div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="field">
+        <div class="field-row">
+          <label for="holiday_note">Context Note</label>
+          <span class="aside">Optional</span>
+        </div>
+        <textarea id="holiday_note" name="holiday_note" rows="2"
+          placeholder="Diwali week, IPL match, infra incident…"></textarea>
+        <div class="sub">Any known event or external factor for this date</div>
+      </div>
+
+      <button type="submit" class="btn-run" id="submit-btn">
+        <span id="btn-text">Run Analysis</span>
+        <span class="spin" id="spinner"></span>
+      </button>
+
+    </form>
+  </div>
+
+  {% if date_min %}
+  <div class="data-range">
+    <span class="data-range-dot"></span>
+    Dataset: {{ date_min }} to {{ date_max }}
+  </div>
+  {% endif %}
+
+</main>
+
+<footer>IndiaMart BuyLeads Analytics &nbsp;·&nbsp; Internal Tool</footer>
+
+<script>
+  let compMode = 'range';
+  let manualDates = [];
+
+  function setMode(m) {
+    compMode = m;
+    document.getElementById('seg-range').classList.toggle('active', m === 'range');
+    document.getElementById('seg-lastweek').classList.toggle('active', m === 'lastweek');
+    document.getElementById('seg-custom').classList.toggle('active', m === 'custom');
+    document.getElementById('mode-range').style.display = m === 'range' ? '' : 'none';
+    document.getElementById('mode-lastweek').style.display = m === 'lastweek' ? '' : 'none';
+    document.getElementById('mode-custom').style.display = m === 'custom' ? '' : 'none';
+
+    const dowField = document.getElementById('dow-field');
+    if (m === 'range') {
+      manualDates = [];
+      document.getElementById('date-chips').innerHTML = '';
+      document.getElementById('manual_comp_dates').value = '';
+      document.getElementById('last_week').value = '';
+      document.getElementById('date-count').textContent = '0 / 15 dates selected';
+      syncRange(document.getElementById('n_range').value);
+      dowField.style.display = '';
+    } else if (m === 'lastweek') {
+      manualDates = [];
+      document.getElementById('date-chips').innerHTML = '';
+      document.getElementById('manual_comp_dates').value = '';
+      document.getElementById('last_week').value = '1';
+      document.getElementById('n_days').value = '1';
+      document.getElementById('dow_normalize').checked = false;
+      dowField.style.display = 'none';
+      updateLastWeekHint();
+    } else {
+      document.getElementById('last_week').value = '';
+      document.getElementById('n_days').value = '1';
+      document.getElementById('dow_normalize').checked = false;
+      dowField.style.display = 'none';
+      updateCustomUI();
+    }
+  }
+
+  function updateLastWeekHint() {
+    const targetVal = document.getElementById('target_date').value;
+    const hint = document.getElementById('lastweek-hint');
+    if (!targetVal) { hint.textContent = ''; return; }
+    const d = new Date(targetVal + 'T12:00:00');
+    d.setDate(d.getDate() - 7);
+    hint.textContent = 'Comparison date: ' + d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  document.getElementById('target_date').addEventListener('change', function() {
+    if (compMode === 'lastweek') updateLastWeekHint();
+  });
+
+  function syncRange(v) {
+    v = Math.max(1, Math.min(15, parseInt(v)));
+    document.getElementById('n_range').value = v;
+    document.getElementById('slider-chip').innerHTML = v + '<small>days</small>';
+    document.getElementById('n_days').value = v;
+    document.getElementById('n_hint').textContent = v;
+  }
+
+  function addDate() {
+    const input = document.getElementById('date-pick');
+    const date = input.value;
+    if (!date || manualDates.includes(date) || manualDates.length >= 15) return;
+    manualDates.push(date);
+    manualDates.sort();
+    input.value = '';
+    renderChips();
+    document.getElementById('manual_comp_dates').value = manualDates.join(',');
+    updateCustomUI();
+  }
+
+  function removeDate(date) {
+    manualDates = manualDates.filter(d => d !== date);
+    renderChips();
+    document.getElementById('manual_comp_dates').value = manualDates.join(',');
+    updateCustomUI();
+  }
+
+  function renderChips() {
+    document.getElementById('date-chips').innerHTML = manualDates.map(d => `
+      <span class="date-chip">
+        ${fmtDate(d)}
+        <button type="button" class="chip-x" onclick="removeDate('${d}')">×</button>
+      </span>`).join('');
+  }
+
+  function fmtDate(iso) {
+    try {
+      return new Date(iso + 'T12:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+    } catch { return iso; }
+  }
+
+  function updateCustomUI() {
+    const n = manualDates.length;
+    document.getElementById('date-count').textContent = `${n} / 15 date${n !== 1 ? 's' : ''} selected`;
+    document.getElementById('btn-add').disabled = n >= 15;
+  }
+
+  document.getElementById('rca-form').addEventListener('submit', function () {
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    document.getElementById('btn-text').textContent = 'Analysing…';
+    document.getElementById('spinner').style.display = 'inline-block';
+  });
+</script>
+
+</body>
+</html>
