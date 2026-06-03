@@ -113,6 +113,15 @@
     }
     .btn-view:hover { background: var(--green-d); }
 
+    .btn-delete {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 10px; font-size: 12.5px; font-weight: 600;
+      font-family: var(--font); border-radius: var(--radius-xs);
+      background: #fff; color: var(--red); border: 1px solid #fecaca;
+      cursor: pointer; text-decoration: none; transition: all .15s; margin-left: 6px;
+    }
+    .btn-delete:hover { background: var(--red-bg); border-color: var(--red); }
+
     /* ── Empty / loading ── */
     .empty {
       text-align: center; padding: 4rem 2rem; color: var(--text-m);
@@ -135,6 +144,10 @@
 <nav class="nav">
   <a href="/" class="brand"><span class="brand-text">BuyLeads RCA</span></a>
   <div class="nav-gap"></div>
+  <a href="/" class="nav-btn">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    New RCA
+  </a>
   <a href="/chat" class="nav-btn">
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
     Chat
@@ -229,8 +242,12 @@
         <td class="action-cell">
           <a href="/report/${escH(r.run_id)}" class="btn-view" target="_blank">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            View Report
+            View
           </a>
+          <button class="btn-delete" onclick="deleteRun('${escH(r.run_id)}', '${escH(r.target_date)}', this)">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+            Delete
+          </button>
         </td>
       </tr>`).join('');
 
@@ -248,6 +265,28 @@
         </thead>
         <tbody>${rows}</tbody>
       </table>`;
+  }
+
+  async function deleteRun(runId, date, btn) {
+    btn.disabled = true;
+    btn.textContent = '…';
+    try {
+      const res = await fetch(`/api/runs/${runId}`, { method: 'DELETE' });
+      if (res.ok) {
+        allRuns = allRuns.filter(r => r.run_id !== runId);
+        document.getElementById('run-count').textContent = allRuns.length + ' run' + (allRuns.length !== 1 ? 's' : '');
+        btn.closest('tr').remove();
+        if (!allRuns.length) render([]);
+      } else {
+        btn.disabled = false;
+        btn.innerHTML = 'Delete';
+        alert('Failed to delete. Please try again.');
+      }
+    } catch {
+      btn.disabled = false;
+      btn.textContent = 'Delete';
+      alert('Network error. Please try again.');
+    }
   }
 
   loadRuns();

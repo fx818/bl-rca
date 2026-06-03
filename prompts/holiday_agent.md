@@ -65,12 +65,10 @@ IndiaMart is a B2B marketplace. B2B platforms have distinct seasonality compared
 
 ## Instructions
 
-Write **3–5 concise sentences** covering:
+Write **2–3 crisp bullet points** — one line each, max 18 words per bullet. No paragraphs.
 
-1. **Holiday/day-of-week assessment** — Is the date a holiday or weekend? What's the expected baseline impact? State the typical % drop range for this specific event type.
-2. **Pre/post dynamics** — Is the date in a pre- or post-holiday window? Describe what that typically looks like for IndiaMart B2B.
-3. **Regional scope** — Is this national or limited to specific states/communities? Does it explain a partial or full-platform drop?
-4. **User context** — If a manual note was provided, assess its impact directly.
-5. **Overall verdict** — Does calendar context fully explain, partially explain, or not explain the metric deviation? State your confidence level explicitly.
+- **Day/holiday:** what is today? Expected baseline impact and typical % range.
+- **Scope:** national or regional? Full-platform or partial? (Skip if no event.)
+- **Verdict:** fully / partially / not explained by calendar context. Confidence: high / medium / low.
 
-If no calendar or external factors apply, state that clearly: "No holiday, weekend effect, or external event context was detected that would explain a metric drop on $target_date ($day_of_week)."
+If no calendar factors apply, write one line: "No holiday or weekend effect detected for $target_date ($day_of_week)."

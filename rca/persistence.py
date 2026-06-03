@@ -85,6 +85,26 @@ def save_run(run_id: str, result: dict) -> None:
             json.dump(data, f, cls=_Encoder, ensure_ascii=False, indent=2)
 
 
+def delete_run(run_id: str) -> bool:
+    """Remove a run by run_id. Returns True if deleted, False if not found."""
+    with _lock:
+        if not RUNS_FILE.exists():
+            return False
+        try:
+            with open(RUNS_FILE, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            runs = data.get("runs", {})
+            if run_id not in runs:
+                return False
+            del runs[run_id]
+            data["runs"] = runs
+            with open(RUNS_FILE, "w", encoding="utf-8") as f:
+                json.dump(data, f, cls=_Encoder, ensure_ascii=False, indent=2)
+            return True
+        except Exception:
+            return False
+
+
 def list_runs(limit: int = 100) -> list[dict]:
     """Return lightweight metadata for recent runs (no full result payload)."""
     if not RUNS_FILE.exists():

@@ -33,34 +33,51 @@
     a { color: var(--green); text-decoration: none; }
 
     /* ── Sticky header ── */
-    .topbar {
-      background: var(--navy);
-      color: #fff;
+    .nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      height: 54px;
       padding: 0 1.75rem;
       display: flex;
       align-items: center;
       gap: 1rem;
-      height: 54px;
       position: sticky;
       top: 0;
       z-index: 50;
-      border-bottom: 1px solid rgba(255,255,255,.08);
     }
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-    .brand-mark { display: inline-flex; align-items: center; font-size: 15px; line-height: 1; }
-    .brand-mark .india { font-weight: 500; color: rgba(255,255,255,.8); }
-    .brand-mark .mart  { font-weight: 800; color: #7eb3ff; letter-spacing: -.3px; }
-    .brand-label { font-size: 13.5px; font-weight: 500; color: rgba(255,255,255,.75); }
-    .bar-sep { color: rgba(255,255,255,.2); }
+    .brand-text { font-size: 14px; font-weight: 600; color: var(--text); }
+    .nav-gap { flex: 1; }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: var(--font);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xs);
+      background: #fff;
+      color: var(--text-2);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .15s;
+    }
+    .nav-btn:hover { border-color: var(--navy-mid); color: var(--navy-mid); background: var(--bg); }
+    .nav-btn.active { border-color: var(--navy-mid); color: var(--navy-mid); background: var(--navy-bg); font-weight: 600; }
+    .nav-btn-green { background: var(--green); border-color: var(--green); color: #fff !important; }
+    .nav-btn-green:hover { background: var(--green-d); border-color: var(--green-d); }
 
-    .report-meta {
+    /* ── Report meta bar ── */
+    .report-meta-bar {
+      background: var(--navy);
+      padding: 0 1.75rem;
+      height: 40px;
       display: flex;
       align-items: center;
       gap: 1.25rem;
-      font-size: 12.5px;
-      color: rgba(255,255,255,.6);
     }
-    .report-meta strong { color: #fff; font-weight: 600; }
     .meta-pill {
       display: inline-flex;
       align-items: center;
@@ -71,27 +88,7 @@
       font-size: 12px;
       color: rgba(255,255,255,.8);
     }
-
-    .bar-end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
-    .hdr-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      font-size: 13px;
-      font-weight: 500;
-      font-family: var(--font);
-      border-radius: var(--radius-xs);
-      cursor: pointer;
-      border: 1px solid rgba(255,255,255,.2);
-      background: rgba(255,255,255,.08);
-      color: rgba(255,255,255,.85);
-      text-decoration: none;
-      transition: all .15s;
-    }
-    .hdr-btn:hover { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.35); color: #fff; }
-    .hdr-btn-green { background: var(--green); border-color: var(--green); color: #fff; }
-    .hdr-btn-green:hover { background: var(--green-d); border-color: var(--green-d); color: #fff; }
+    .meta-pill strong { color: #fff; font-weight: 600; }
 
     /* ── Section nav ── */
     .section-nav {
@@ -356,6 +353,19 @@
       border-radius: 0 var(--radius-s) var(--radius-s) 0;
       padding: 13px 16px;
     }
+    .narrative .narrative-list {
+      margin: 4px 0 4px 1.1rem;
+      padding: 0;
+      list-style: disc;
+    }
+    .narrative .narrative-list li {
+      margin-bottom: 6px;
+      line-height: 1.65;
+    }
+    .narrative .narrative-list li:last-child { margin-bottom: 0; }
+    .narrative .narrative-p { margin: 4px 0; }
+    .narrative .narrative-p:first-child { margin-top: 0; }
+    .narrative .narrative-p:last-child { margin-bottom: 0; }
 
     /* ── Holiday detail ── */
     .hol-fact { font-size: 13.5px; margin-bottom: .75rem; }
@@ -445,8 +455,9 @@
 
     /* ── Print ── */
     @media print {
-      .topbar, .section-nav { position: static; }
-      .hdr-btn { display: none; }
+      .nav, .section-nav { position: static; }
+      .nav-btn { display: none; }
+      .report-meta-bar { display: none; }
       .detail-row { display: table-row !important; }
       .card { box-shadow: none; }
       body { background: #fff; }
@@ -455,44 +466,49 @@
 </head>
 <body>
 
-<!-- ── Top bar ── -->
-<header class="topbar">
-  <a href="/" class="brand">
-    <span class="brand-label">BuyLeads RCA</span>
+<!-- ── Top nav ── -->
+<nav class="nav">
+  <a href="/" class="brand"><span class="brand-text">BuyLeads RCA</span></a>
+  <div class="nav-gap"></div>
+  <a href="/" class="nav-btn">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    New RCA
   </a>
+  <a href="/chat" class="nav-btn">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    Chat
+  </a>
+  <a href="/history" class="nav-btn">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    History
+  </a>
+  <a href="/prompts" class="nav-btn">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+    Prompts
+  </a>
+  {% if run_id %}
+  <a href="/export/{{ run_id }}" class="nav-btn" download>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    Download
+  </a>
+  {% endif %}
+  <button type="button" class="nav-btn nav-btn-green" onclick="window.print()">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+    Print
+  </button>
+</nav>
 
-  <div class="report-meta">
-    <span class="meta-pill">
-      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      <strong>{{ target_date }}</strong>{% if day_of_week %} · {{ day_of_week }}{% endif %}
-    </span>
-    <span class="meta-pill">
-      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-      Last {{ n_days }} days · {{ comp_start }} – {{ comp_end }}
-    </span>
-  </div>
-
-  <div class="bar-end">
-    <a href="/" class="hdr-btn">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-      New RCA
-    </a>
-    <a href="/history" class="hdr-btn">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      History
-    </a>
-    {% if run_id %}
-    <a href="/export/{{ run_id }}" class="hdr-btn" download>
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      Download
-    </a>
-    {% endif %}
-    <button type="button" class="hdr-btn hdr-btn-green" onclick="window.print()">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-      Print
-    </button>
-  </div>
-</header>
+<!-- ── Report meta bar ── -->
+<div class="report-meta-bar">
+  <span class="meta-pill">
+    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <strong>{{ target_date }}</strong>{% if day_of_week %} · {{ day_of_week }}{% endif %}
+  </span>
+  <span class="meta-pill">
+    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    Last {{ n_days }} days · {{ comp_start }} – {{ comp_end }}
+  </span>
+</div>
 
 <!-- ── Section navigation ── -->
 <nav class="section-nav">
@@ -615,7 +631,7 @@
       <div class="card-body">
 
         {% if final.executive_summary %}
-        <div class="exec-text">{{ final.executive_summary }}</div>
+        <div class="exec-text">{{ final.executive_summary | exec_bullets | safe }}</div>
         {% endif %}
 
         {% if final.ranked_causes %}
@@ -672,7 +688,7 @@
         {% if approval.narrative %}
         <div class="narrative-wrap">
           <div class="narrative-label">AI Analysis</div>
-          <div class="narrative">{{ approval.narrative }}</div>
+          <div class="narrative">{{ approval.narrative | render_bullets | safe }}</div>
         </div>
         {% endif %}
       </div>
@@ -694,7 +710,7 @@
         {% if dau.narrative %}
         <div class="narrative-wrap">
           <div class="narrative-label">AI Analysis</div>
-          <div class="narrative">{{ dau.narrative }}</div>
+          <div class="narrative">{{ dau.narrative | render_bullets | safe }}</div>
         </div>
         {% endif %}
       </div>
@@ -716,7 +732,7 @@
         {% if traffic.narrative %}
         <div class="narrative-wrap">
           <div class="narrative-label">AI Analysis</div>
-          <div class="narrative">{{ traffic.narrative }}</div>
+          <div class="narrative">{{ traffic.narrative | render_bullets | safe }}</div>
         </div>
         {% endif %}
       </div>
@@ -765,7 +781,7 @@
         {% if holiday_narrative %}
         <div class="narrative-wrap">
           <div class="narrative-label">AI Analysis</div>
-          <div class="narrative">{{ holiday_narrative }}</div>
+          <div class="narrative">{{ holiday_narrative | render_bullets | safe }}</div>
         </div>
         {% endif %}
       </div>

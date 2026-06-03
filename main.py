@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import asyncio
+import html as _html_mod
 import logging
 import math
+import re
 import uuid
 from datetime import date
 from fastapi import FastAPI, Form, Request
@@ -16,7 +18,7 @@ from rca.prompt_loader import (
     all_prompts, save_override, restore_default, reload_all,
     get_default_content, get_history, AGENT_NAMES,
 )
-from rca.persistence import load_runs, save_run, list_runs
+from rca.persistence import load_runs, save_run, list_runs, delete_run
 
 logger = logging.getLogger(__name__)
 
@@ -69,9 +71,62 @@ def pct_class(value) -> str:
         return ""
 
 
+def _inline_md(text: str) -> str:
+    text = _html_mod.escape(text)
+    text = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', text)
+    return text
+
+
+def render_bullets(text: str) -> str:
+    """Convert LLM bullet output (•/-/*) to HTML <ul><li> elements."""
+    if not text:
+        return ""
+    lines = text.split('\n')
+    parts: list[str] = []
+    in_list = False
+    for line in lines:
+        s = line.strip()
+        if not s:
+            if in_list:
+                parts.append('</ul>')
+                in_list = False
+            continue
+        is_bullet = bool(re.match(r'^[•\-\*–→][\s]', s)) or bool(re.match(r'^\d+\.\s', s))
+        if is_bullet:
+            if not in_list:
+                parts.append('<ul class="narrative-list">')
+                in_list = True
+            content = re.sub(r'^[•\-\*–→\d\.]+\s*', '', s)
+            parts.append(f'<li>{_inline_md(content)}</li>')
+        else:
+            if in_list:
+                parts.append('</ul>')
+                in_list = False
+            parts.append(f'<p class="narrative-p">{_inline_md(s)}</p>')
+    if in_list:
+        parts.append('</ul>')
+    return ''.join(parts)
+
+
+def exec_bullets(text: str) -> str:
+    """Render executive summary as bullets — forces prose into bullets if needed."""
+    if not text:
+        return ""
+    has_bullets = bool(re.search(r'(?m)^[•\-\*–→]\s', text))
+    if has_bullets:
+        return render_bullets(text)
+    # Prose fallback: split on ". " sentence boundaries → one bullet each
+    sentences = re.split(r'(?<=[.!?])\s+', text.strip())
+    sentences = [s.strip().rstrip('.') for s in sentences if s.strip()]
+    items = ''.join(f'<li>{_inline_md(s)}</li>' for s in sentences)
+    return f'<ul class="narrative-list">{items}</ul>'
+
+
 templates.env.filters["fmt_indian"] = fmt_indian
 templates.env.filters["fmt_pct"] = fmt_pct
 templates.env.filters["pct_class"] = pct_class
+templates.env.filters["render_bullets"] = render_bullets
+templates.env.filters["exec_bullets"] = exec_bullets
 
 
 # ---------------------------------------------------------------------------
@@ -308,6 +363,15 @@ async def prompt_history(name: str):
 @app.get("/api/runs")
 async def get_runs(limit: int = 100):
     return JSONResponse(list_runs(limit=limit))
+
+
+@app.delete("/api/runs/{run_id}")
+async def delete_run_endpoint(run_id: str):
+    _recent_runs.pop(run_id, None)
+    deleted = delete_run(run_id)
+    if not deleted:
+        return JSONResponse({"error": "Run not found."}, status_code=404)
+    return JSONResponse({"status": "deleted", "run_id": run_id})
 
 
 @app.get("/api/runs/{run_id}")
